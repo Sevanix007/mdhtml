@@ -1,0 +1,167 @@
+<!-- background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -->
+
+
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoskPaperScissors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <script type="text/javascript"
+        src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=4ZyrBoiGtA1LSzqguH0gBM9G63t3pwdB_OgXi-xXzt3Wi74ps-Yc-oleSoJs9EF-eQw1_yrHp2lhuadhWlVNXs9KFVV2YA5uq8VGJzujwtzRG1c_-yRIZBqnkacbwyjNziH9P2E08LJSiys5vETt0Mh-IoUEHNjUUTEnhn78oTlHnDvIgNI95_H3Jyyh5xUZ"
+        charset="UTF-8"></script>
+
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"
+        integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+    <!-- connected jqueryt -->
+
+</head>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+    }
+
+    .bttn{
+        width:300px;
+        height:300px;
+        border-radius:50%;
+        background-color: rgb(211, 121, 18);
+        border:2px solid black;
+    }
+
+        .overlay{
+        background-color: rgb(211, 121, 18);
+         /* opacity: 0.8; */
+    }
+
+    .overlay:hover{
+         background-color: rgb(100, 57, 8);
+         opacity: 0.8;
+         transition: 0.7 ease;
+    }
+</style>
+
+<body>
+
+    <div class="container d-flex align-items-center justify-content-center" style="height: 100vh;">
+        <div class="row">
+            <div class="col-12 col-md-4 d-flex justify-content-center" style="">
+                <button id="rock" class="bttn overlay"
+                style=" ">Rock</button>
+            </div>
+            <div class="col-12 col-md-4 d-flex justify-content-center">
+                <button id="paper" class="bttn overlay">Paper</button>
+            </div>
+            <div class="col-12 col-md-4 d-flex justify-content-center">
+                <button id="scissors" class="bttn overlay">Scissors</button>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+<script>
+    $(function () {
+        const rock = "rock";
+        const paper = "paper";
+        const scissors = "scissors";
+
+
+        // 
+        function pcMove() {
+            const randomNum = Math.random();
+            // Const только там, где оно используется только один раз при вызове функции, то есть
+            //ее менять не надо
+            let pcChoice = "";
+            let result = "";
+            // console.log(randomNum);         
+
+            if (randomNum > 0 && randomNum < 1 / 3) {
+                pcChoice = "rock";
+            } else if (randomNum >= 1 / 3 && randomNum < 2 / 3) { pcChoice = "paper" }
+            else { pcChoice = "scissors" }
+            // console.log(pcChoice);
+            return pcChoice;
+        }
+
+        function gameResult(pcChoice, obj1, obj2, obj3) {
+            let result = "";
+
+            // console.log(randomNum);         
+
+            // ready for copy
+            if (pcChoice == obj1) {
+                result = "You won!";
+            } else if (pcChoice == obj2) {
+                result = "You lose. ";
+            } else if (pcChoice == obj3) {
+                result = "Tie.";
+            }
+
+            return result;
+        }
+        // 
+        function rockBtn() {
+            const randomNum = Math.random();
+            // Const только там, где оно используется только один раз при вызове функции, то есть
+            //ее менять не надо
+            let pcChoice = pcMove();
+            let result = gameResult(pcChoice, scissors, paper, rock);
+            // console.log(randomNum);         
+
+            // ready for copy
+
+            // 
+            console.log(result);
+            alert(`User choice : rock. \nComputer choice : ${pcChoice}. \nResult : ${result}`);
+
+        }
+
+
+        function paperBtn() {
+            const randomNum = Math.random();
+            // Const только там, где оно используется только один раз при вызове функции, то есть
+            //ее менять не надо
+            let pcChoice = pcMove();
+            let result = gameResult(pcChoice, rock, scissors, paper);
+
+            console.log(result);
+            alert(`User choice : paper. \nComputer choice : ${pcChoice}. \nResult : ${result}`);
+
+        }
+
+
+
+
+        function scissorsBtn() {
+            const randomNum = Math.random();
+            // Const только там, где оно используется только один раз при вызове функции, то есть
+            //ее менять не надо
+            let pcChoice = pcMove();
+            let result = gameResult(pcChoice, paper, rock, scissors);
+            // console.log(randomNum);         
+
+            console.log(result);
+            alert(`User choice : scissors. \nComputer choice : ${pcChoice}. \nResult : ${result}`);
+
+        }
+
+
+        $("#rock").on("click", function () {
+            rockBtn();
+        })
+        $("#paper").on("click", function () {
+            paperBtn();
+        })
+        $("#scissors").on("click", function () {
+            scissorsBtn();
+        })
+
+    });
+</script>
+
+</html>
