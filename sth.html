@@ -24,40 +24,115 @@
         background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
     }
 
-    .bttn{
-        width:300px;
-        height:300px;
-        border-radius:50%;
+    .bttn {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
         background-color: rgb(211, 121, 18);
-        border:2px solid black;
+        border: 2px solid black;
+        flex-shrink: 0;
+
     }
 
-        .overlay{
-        background-color: rgb(211, 121, 18);
-         /* opacity: 0.8; */
+    .MYIM {
+        height: 250px;
+
     }
 
-    .overlay:hover{
-         background-color: rgb(100, 57, 8);
-         opacity: 0.8;
-         transition: 0.7 ease;
+
+    .MYIMr {
+        height: 235px;
+
+    }
+
+
+    .overlay {
+        background-color: rgb(211, 121, 18);
+        /* opacity: 0.8; */
+    }
+
+    .overlay:hover {
+        background-color: rgb(100, 57, 8);
+        opacity: 0.8;
+
+        transition: 0.7 ease;
+    }
+
+
+    @media (max-width: 991px) {
+        .MYIM {
+            height: 150px;
+
+        }
+
+
+        .bttn {
+            width: 225px;
+            height: 225px;
+
+
+        }
+
+
+        .MYIMr {
+            height: 175px;
+
+        }
     }
 </style>
 
 <body>
 
-    <div class="container d-flex align-items-center justify-content-center" style="height: 100vh;">
-        <div class="row">
+    <div class="container mb-5">
+        <div class="row d-flex align-items-center justify-content-center min-vh-100">
             <div class="col-12 col-md-4 d-flex justify-content-center" style="">
-                <button id="rock" class="bttn overlay"
-                style=" ">Rock</button>
+                <button id="rock" class="bttn overlay my-3" style=" ">
+                    <img src="timekla/immages/rock.png" alt="rock" class="ps-3 MYIMr"> </button>
             </div>
             <div class="col-12 col-md-4 d-flex justify-content-center">
-                <button id="paper" class="bttn overlay">Paper</button>
+                <button id="paper" class="bttn overlay my-3">
+                    <img src="timekla/immages/paper.png" alt="paper" class="ps-3 MYIM">
+                </button>
             </div>
             <div class="col-12 col-md-4 d-flex justify-content-center">
-                <button id="scissors" class="bttn overlay">Scissors</button>
+                <button id="scissors" class="bttn overlay my-3">
+                    <img src="timekla/immages/scissors.png" alt="scissors" class="ps-3 MYIM">
+                </button>
             </div>
+        </div>
+        <!-- stats -->
+        <div class="row mt-3 g-2">
+            <div class="col-12 col-md-4">
+                <div class="bg-warning-subtle border border-3 border-warning rounded-4 text-center py-3">
+                    <span class="text-secondary"> Wins </span>
+                    <h2 class="text-success mb-0"> 0 </h2>
+                </div>
+
+            </div>
+
+
+            <div class="col-12 col-md-4">
+                <div class="bg-warning-subtle border border-3 border-warning rounded-4 text-center py-3">
+                    <span class="text-secondary"> Loses </span>
+                    <h2 class="text-danger mb-0"> 0 </h2>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="bg-warning-subtle border border-3 border-warning rounded-4 text-center py-3">
+                    <span class="text-secondary"> Draws </span>
+                    <h2 class=" mb-0"> 0 </h2>
+                </div>
+            </div>
+
+
+
+            <div class="mt-2 d-flex justify-content-between "><span class="badge text-bg-warning"> Wins rate: <span
+                        id="winRate"></span> 0% </span>
+                <span class="badge text-bg-warning"> Total Rounds: <span id="totalRounds"></span> 0 </span>
+            </div>
+
+
+
         </div>
     </div>
 
